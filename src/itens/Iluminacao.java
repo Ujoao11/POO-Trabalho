@@ -1,15 +1,13 @@
 package itens;
 
-import clientes.Cliente;
-
 public class Iluminacao extends Item {
     private double potencia;
     private String corTemperatura;
     private double tensao;
 
-    public Iluminacao(double qtd, String id, String nome, String si, String marca, Cliente cliente,
-                      double potencia, String corTemperatura, double tensao) {
-        super(qtd, id, nome, si, marca, cliente);
+    public Iluminacao(int quantidade, String id, String nome, String unidade, String marca,
+                      double precoUnitario, double potencia, String corTemperatura, double tensao) {
+        super(quantidade, id, nome, unidade, marca, precoUnitario);
         this.potencia = potencia;
         this.corTemperatura = corTemperatura;
         this.tensao = tensao;

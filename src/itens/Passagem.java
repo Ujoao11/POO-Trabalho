@@ -1,15 +1,13 @@
 package itens;
 
-import clientes.Cliente;
-
 public class Passagem extends Item {
     private double diametro;
     private String material;
     private String tipo;
 
-    public Passagem(double qtd, String id, String nome, String si, String marca, Cliente cliente,
-                    double diametro, String material, String tipo) {
-        super(qtd, id, nome, si, marca, cliente);
+    public Passagem(int quantidade, String id, String nome, String unidade, String marca,
+                    double precoUnitario, double diametro, String material, String tipo) {
+        super(quantidade, id, nome, unidade, marca, precoUnitario);
         this.diametro = diametro;
         this.material = material;
         this.tipo = tipo;

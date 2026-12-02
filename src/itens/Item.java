@@ -1,43 +1,76 @@
 package itens;
 
-import clientes.Cliente;
-
 public abstract class Item {
-    protected double qtd;
-    protected String ID;
-    protected String nome;
-    protected String SI;
-    protected String marca;
-    protected Cliente cliente;
+    private int quantidade;
+    private final String id;
+    private final String nome;
+    private final String unidade;
+    private final String marca;
+    private final double precoUnitario;
 
-    public Item(double qtd, String ID, String nome, String SI, String marca, Cliente cliente) {
-        this.qtd = qtd;
-        this.ID = ID;
+    public Item(int quantidade, String id, String nome, String unidade, String marca,
+                double precoUnitario) {
+        if (precoUnitario < 0) {
+            throw new IllegalArgumentException("O preço unitário não pode ser negativo.");
+        }
+        this.quantidade = quantidade;
+        this.id = id;
         this.nome = nome;
-        this.SI = SI;
+        this.unidade = unidade;
         this.marca = marca;
-        this.cliente = cliente;
+        this.precoUnitario = precoUnitario;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getUnidade() {
+        return unidade;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public double getPrecoUnitario() {
+        return precoUnitario;
     }
 
     protected void exibirBase() {
-        System.out.println("ID: " + ID);
+        System.out.println("ID: " + id);
         System.out.println("Nome: " + nome);
         System.out.println("Marca: " + marca);
-        System.out.println("Qtd: " + qtd + " " + SI);
+        System.out.println("Quantidade: " + quantidade + " " + unidade);
+        System.out.printf("Preço do aluguel: R$ %.2f por %s%n", precoUnitario, unidade);
     }
 
     public abstract void exibirDetalhes();
 
-    public double adicionarQTD(int valor) {
-        return qtd += valor;
+    public int adicionarQuantidade(int valor) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
+        }
+        quantidade += valor;
+        return quantidade;
     }
 
-    public void removerQTD(int valor) {
-        if (valor <= qtd) {
-            qtd -= valor;
-            System.out.println("Quantidade adicionada ao Estoque (total: " + qtd + " " + SI + ")");
-        } else {
-            System.out.println("Quantidade em estoque insuficiente!");
+    public void removerQuantidade(int valor) throws EstoqueInsuficienteException {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
+        if (valor > quantidade) {
+            throw new EstoqueInsuficienteException("Estoque insuficiente de " + nome
+                    + ": disponível " + quantidade + " " + unidade + ", solicitado " + valor + ".");
+        }
+        quantidade -= valor;
     }
 }

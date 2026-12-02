@@ -1,14 +1,12 @@
 package itens;
 
-import clientes.Cliente;
-
 public class Acabamento extends Item {
     private String design;
     private double corrente;
 
-    public Acabamento(double qtd, String id, String nome, String si, String marca, Cliente cliente,
-                      String design, double corrente) {
-        super(qtd, id, nome, si, marca, cliente);
+    public Acabamento(int quantidade, String id, String nome, String unidade, String marca,
+                      double precoUnitario, String design, double corrente) {
+        super(quantidade, id, nome, unidade, marca, precoUnitario);
         this.design = design;
         this.corrente = corrente;
     }
