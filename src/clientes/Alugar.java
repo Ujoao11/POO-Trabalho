@@ -9,5 +9,5 @@ public interface Alugar {
         return !possuiPendenciasFinanceiras() && temCadastroRegular();
     }
 
-    double AdicionarValorAluguel(double valor);
+    double adicionarValorAluguel(double valor);
 }
